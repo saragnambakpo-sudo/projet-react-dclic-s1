@@ -1,0 +1,38 @@
+EXPLICATION DU PROJET REACT : PLATEFORME D-CLIC
+
+1. ORGANISATION DU PROJET
+
+Le projet a été initialisé avec Vite et suit une architecture modulaire standard en React afin de séparer la logique et l'affichage :
+• src/main.jsx : Point d'entrée technique de l'application qui injecte le composant principal App dans la page HTML.
+• src/App.jsx : Composant racine qui centralise et assemble les différentes sections de l'interface (Promotion, Formations, Programmes).
+• src/App.css : Fichier de feuilles de style permettant de gérer l'apparence globale de l'application.
+• src/components/ : Dossier dédié qui regroupe tous les composants réutilisables de l'application (promotion.jsx, formation.jsx, programme.jsx). Cette structure facilite la maintenance et l'évolution du code.
+
+2. RÔLE DES COMPOSANTS CRÉÉS
+
+L'interface est découpée en quatre composants fonctionnels ayant chacun une responsabilité précise :
+• App : C'est le chef d'orchestre de l'application. Il importe les autres composants, structure la mise en page générale et leur transmet les données à afficher.
+• Promotion : Il gère l'en-tête et l'accueil de l'utilisateur. Il affiche le message principal du programme D-CLIC de l'OIF ainsi qu'un message de bienvenue personnalisé.
+• Formation : Il représente une carte d'information pour un domaine de formation général (ex: Développement Web, Mobile). Il est conçu pour être réutilisé plusieurs fois avec des contenus différents.
+• Programme : Il affiche les détails d'un module spécifique sous forme de bloc structuré, mettant en évidence son intitulé, sa durée en semaines et sa description détaillée.
+
+3. UTILISATION DES PROPS (PROPRIÉTÉS)
+
+Les "props" permettent de faire passer des données dynamiques d'un composant parent (App) vers ses composants enfants (Promotion, Formation, Programme) :
+• Dans Promotion : La prop nom ("John") est passée depuis App et récupérée via props.nom pour personnaliser le message d'accueil ("Bonjour John...").
+• Dans Formation : Les props titre et description permettent d'afficher deux formations distinctes en appelant le même composant avec des valeurs différentes.
+• Dans Programme : Le composant est appelé cinq fois dans App avec des props titre, duree et description variées. Cela évite de dupliquer le code HTML/JSX tout en affichant cinq contenus uniques.
+
+4. EXPLICATION DU RENDU REACT
+
+Le rendu de l'application s'effectue en plusieurs étapes clés :
+
+a. Au démarrage, le fichier index.html charge une balise unique <div id="root"></div>.
+
+b. React prend le contrôle de cette balise grâce à la méthode createRoot (dans main.jsx) et y injecte le composant App.
+
+c. Chaque composant retourne du JSX (une syntaxe proche du HTML intégrée au JavaScript). L'utilisation des Fragments (<>...</>) dans App et Promotion permet de regrouper plusieurs balises sans alourdir le DOM avec des <div> inutiles.
+
+d. Les accolades {} dans le JSX permettent d'évaluer et d'insérer dynamiquement les valeurs des props (comme {props.titre}) directement dans le navigateur.
+
+e. React crée un DOM virtuel pour optimiser l'affichage et générer le rendu final visible à l'écran.
